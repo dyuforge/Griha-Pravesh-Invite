@@ -1,16 +1,34 @@
-import { useState } from 'react';
+import { useEffect, useState } from 'react';
 import { motion, AnimatePresence } from 'framer-motion';
-import { Calendar, CheckCircle2, Flame, MapPin, Sparkles, Utensils, Volume2, VolumeX, X } from 'lucide-react';
+import { Calendar, ExternalLink, Flame, Heart, MapPin, RotateCcw, Sparkles, Utensils, Volume2, VolumeX, X } from 'lucide-react';
 import { HOUSE_WARMING_DATA } from '../data/houseWarmingData';
-import { MarigoldToran, SacredKalash } from './SacredMotifs';
+import { MarigoldToran, SacredKalash, TraditionalHomeIllustration } from './SacredMotifs';
 import { bellEngine } from '../utils/bellEngine';
 
-export function HouseWarmingMain() {
+interface HouseWarmingMainProps {
+  onReplayCover: () => void;
+}
+
+export function HouseWarmingMain({ onReplayCover }: HouseWarmingMainProps) {
   const [muted, setMuted] = useState(bellEngine.isMuted());
-  const [rsvpOpen, setRsvpOpen] = useState(false);
-  const [guestName, setGuestName] = useState('');
-  const [guestCount, setGuestCount] = useState('2');
-  const [submitted, setSubmitted] = useState(false);
+  const [selectedPhoto, setSelectedPhoto] = useState<{ url: string; caption: string } | null>(null);
+  const [timeLeft, setTimeLeft] = useState({ days: 0, hours: 0, minutes: 0, seconds: 0 });
+
+  useEffect(() => {
+    const target = new Date('2026-12-27T09:00:00+05:30').getTime();
+    const tick = () => {
+      const diff = Math.max(0, target - Date.now());
+      setTimeLeft({
+        days: Math.floor(diff / (1000 * 60 * 60 * 24)),
+        hours: Math.floor((diff / (1000 * 60 * 60)) % 24),
+        minutes: Math.floor((diff / (1000 * 60)) % 60),
+        seconds: Math.floor((diff / 1000) % 60),
+      });
+    };
+    tick();
+    const id = setInterval(tick, 1000);
+    return () => clearInterval(id);
+  }, []);
 
   const toggleMute = () => {
     const next = !muted;
@@ -19,52 +37,52 @@ export function HouseWarmingMain() {
     if (!next) bellEngine.playTempleBell();
   };
 
-  const handleRsvp = (e: React.FormEvent) => {
-    e.preventDefault();
-    if (!guestName.trim()) return;
-    setSubmitted(true);
-    bellEngine.playTempleBell();
-  };
-
   const getIcon = (name: 'flame' | 'sparkles' | 'utensils') => {
-    if (name === 'flame') return <Flame className="w-6 h-6 text-[#FDE68A]" />;
-    if (name === 'sparkles') return <Sparkles className="w-6 h-6 text-[#FDE68A]" />;
-    return <Utensils className="w-6 h-6 text-[#FDE68A]" />;
+    if (name === 'flame') return <Flame className="w-6 h-6 text-[#9A3412]" />;
+    if (name === 'sparkles') return <Sparkles className="w-6 h-6 text-[#15803D]" />;
+    return <Utensils className="w-6 h-6 text-[#B45309]" />;
   };
 
   return (
-    <div className="relative min-h-screen w-full text-[#FFFBF2]">
+    <div className="relative min-h-screen w-full bg-[#FFF9EE] text-[#4A1C0B] overflow-x-hidden">
       <button
         onClick={toggleMute}
         aria-label="Toggle sound"
-        className="fixed bottom-5 right-5 z-40 rounded-full border border-[#F59E0B]/50 bg-[#2A0D0A]/85 p-3 text-[#FDE68A] backdrop-blur-md shadow-lg hover:scale-105 transition"
+        className="fixed bottom-5 right-5 z-40 rounded-full border-2 border-[#D97706] bg-[#FFFDF8] p-3 text-[#9A3412] shadow-lg hover:scale-105 transition"
       >
         {muted ? <VolumeX className="w-5 h-5" /> : <Volume2 className="w-5 h-5" />}
       </button>
 
-      {/* 1. HERO WITH BACKGROUND IMAGE */}
-      <section className="relative min-h-[92vh] flex flex-col items-center justify-center px-4 py-20 overflow-hidden">
+      {/* 1. HERO WITH ARCHITECTURAL HOME ILLUSTRATION & WARM IVORY/TERRACOTTA */}
+      <section className="relative pt-2 pb-16 px-4 bg-gradient-to-b from-[#FEF3C7]/60 via-[#FFF9EE] to-[#FFF9EE] overflow-hidden">
         <div
-          className="absolute inset-0 bg-cover bg-center"
+          className="absolute inset-0 bg-cover bg-center opacity-15"
           style={{ backgroundImage: `url(${HOUSE_WARMING_DATA.backgrounds.hero})` }}
         />
-        <div className="absolute inset-0 bg-gradient-to-b from-[#1E0806]/80 via-[#2E0E0A]/75 to-[#240B08]" />
-
-        <div className="absolute top-0 left-0 right-0 z-10">
-          <MarigoldToran />
-        </div>
+        <MarigoldToran />
 
         <motion.div
-          initial={{ opacity: 0, y: 20 }}
+          initial={{ opacity: 0, y: 18 }}
           animate={{ opacity: 1, y: 0 }}
           transition={{ duration: 0.7 }}
-          className="relative z-10 max-w-2xl w-full text-center flex flex-col items-center"
+          className="relative z-10 max-w-3xl mx-auto mt-6 rounded-3xl border-2 border-[#D97706]/50 bg-[#FFFDF8]/92 backdrop-blur-md p-7 sm:p-12 text-center shadow-[0_20px_60px_rgba(124,45,18,0.1)]"
         >
-          <p className="text-xs uppercase tracking-[0.3em] text-[#FDE68A] mb-4">
+          <div className="flex justify-center mb-3">
+            <TraditionalHomeIllustration className="w-56 sm:w-64 h-32" />
+          </div>
+
+          <p className="text-xs uppercase tracking-[0.26em] text-[#15803D] font-semibold">
             Welcome To {HOUSE_WARMING_DATA.homeName}
           </p>
 
-          <div className="w-44 h-56 sm:w-52 sm:h-64 arch-frame p-1.5 bg-gradient-to-b from-[#FDE68A] via-[#F59E0B] to-[#B45309] shadow-[0_16px_50px_rgba(245,158,11,0.3)] mb-6">
+          <h1 className="font-script text-6xl sm:text-7xl text-[#9A3412] mt-2 leading-none">
+            {HOUSE_WARMING_DATA.ceremonyTitle}
+          </h1>
+          <p className="font-display text-lg sm:text-xl tracking-[0.18em] uppercase text-[#4A1C0B] mt-2">
+            {HOUSE_WARMING_DATA.hosts}
+          </p>
+
+          <div className="mx-auto my-6 w-40 h-48 sm:w-44 sm:h-52 arch-frame p-1.5 bg-gradient-to-b from-[#F59E0B] via-[#D97706] to-[#9A3412] shadow-lg">
             <img
               src={HOUSE_WARMING_DATA.featuredImage}
               alt={HOUSE_WARMING_DATA.hosts}
@@ -72,58 +90,52 @@ export function HouseWarmingMain() {
             />
           </div>
 
-          <h1 className="font-script text-6xl sm:text-7xl text-gold-gradient leading-none">
-            {HOUSE_WARMING_DATA.ceremonyTitle}
-          </h1>
-          <p className="font-display text-lg sm:text-xl tracking-[0.22em] uppercase text-[#FFFBF2] mt-2">
-            {HOUSE_WARMING_DATA.hosts}
-          </p>
-
-          <div className="mt-6 flex flex-wrap items-center justify-center gap-3 text-xs sm:text-sm">
-            <span className="inline-flex items-center gap-2 rounded-full border border-[#F59E0B]/40 bg-[#1E0806]/75 px-4 py-2 backdrop-blur-sm">
-              <Calendar className="w-4 h-4 text-[#F59E0B]" />
+          <div className="flex flex-wrap items-center justify-center gap-3 text-xs sm:text-sm">
+            <span className="inline-flex items-center gap-2 rounded-full border border-[#D97706]/45 bg-[#FEF3C7]/70 px-4 py-2 font-medium text-[#7C2D12]">
+              <Calendar className="w-4 h-4 text-[#B45309]" />
               {HOUSE_WARMING_DATA.date} · {HOUSE_WARMING_DATA.time}
             </span>
-            <span className="inline-flex items-center gap-2 rounded-full border border-[#F59E0B]/40 bg-[#1E0806]/75 px-4 py-2 backdrop-blur-sm">
-              <MapPin className="w-4 h-4 text-[#F59E0B]" />
+            <span className="inline-flex items-center gap-2 rounded-full border border-[#15803D]/40 bg-[#DCFCE7]/70 px-4 py-2 font-medium text-[#14532D]">
+              <MapPin className="w-4 h-4 text-[#15803D]" />
               {HOUSE_WARMING_DATA.venue}, {HOUSE_WARMING_DATA.city}
             </span>
           </div>
 
-          <div className="mt-7 flex flex-wrap items-center justify-center gap-4">
-            <button
-              onClick={() => {
-                setSubmitted(false);
-                setRsvpOpen(true);
-              }}
-              className="rounded-full bg-gradient-to-r from-[#F59E0B] to-[#FBBF24] px-7 py-3 text-xs sm:text-sm font-semibold uppercase tracking-[0.18em] text-[#240B08] shadow-lg hover:scale-105 transition"
-            >
-              Confirm RSVP
-            </button>
-            <a
-              href={HOUSE_WARMING_DATA.mapUrl}
-              target="_blank"
-              rel="noreferrer"
-              className="rounded-full border border-[#FDE68A]/50 bg-[#1E0806]/60 px-7 py-3 text-xs sm:text-sm font-medium uppercase tracking-[0.18em] text-[#FDE68A] hover:bg-[#1E0806]/90 transition"
-            >
-              Directions
-            </a>
+          {/* Live Pooja Countdown */}
+          <div className="grid grid-cols-4 gap-2.5 sm:gap-4 max-w-md mx-auto mt-7">
+            {[
+              { l: 'Days', v: timeLeft.days },
+              { l: 'Hrs', v: timeLeft.hours },
+              { l: 'Min', v: timeLeft.minutes },
+              { l: 'Sec', v: timeLeft.seconds },
+            ].map((b) => (
+              <div
+                key={b.l}
+                className="rounded-2xl border border-[#D97706]/40 bg-[#FFF9EE] py-3 px-2 shadow-sm"
+              >
+                <div className="font-display text-2xl sm:text-3xl text-[#9A3412]">
+                  {String(b.v).padStart(2, '0')}
+                </div>
+                <div className="text-[10px] uppercase tracking-wider text-[#15803D] font-semibold">
+                  {b.l}
+                </div>
+              </div>
+            ))}
           </div>
         </motion.div>
       </section>
 
-      {/* 2. RITUALS WITH MARIGOLD BACKGROUND */}
-      <section className="relative py-16 px-4 overflow-hidden">
+      {/* 2. POOJA & CEREMONY SCHEDULE */}
+      <section className="relative py-14 px-4 bg-[#9A3412] text-[#FFF9EE] overflow-hidden">
         <div
-          className="absolute inset-0 bg-cover bg-center opacity-30"
+          className="absolute inset-0 bg-cover bg-center opacity-15"
           style={{ backgroundImage: `url(${HOUSE_WARMING_DATA.backgrounds.rituals})` }}
         />
-        <div className="absolute inset-0 bg-gradient-to-b from-[#240B08] via-[#2A0D0A]/85 to-[#240B08]" />
 
         <div className="relative z-10 max-w-4xl mx-auto text-center">
           <div className="flex items-center justify-center gap-3 mb-8">
             <SacredKalash className="w-10 h-10" />
-            <h2 className="font-display text-2xl sm:text-3xl text-gold-gradient tracking-wider uppercase">
+            <h2 className="font-display text-2xl sm:text-3xl text-[#FDE68A] tracking-wider uppercase">
               Auspicious Moments
             </h2>
             <SacredKalash className="w-10 h-10" />
@@ -133,19 +145,17 @@ export function HouseWarmingMain() {
             {HOUSE_WARMING_DATA.rituals.map((item, idx) => (
               <motion.div
                 key={item.title}
-                initial={{ opacity: 0, y: 16 }}
+                initial={{ opacity: 0, y: 14 }}
                 whileInView={{ opacity: 1, y: 0 }}
                 viewport={{ once: true }}
-                transition={{ delay: idx * 0.1 }}
-                className="rounded-2xl border border-[#F59E0B]/35 bg-[#1E0806]/75 backdrop-blur-md p-6 flex flex-col items-center gap-2.5 shadow-lg"
+                transition={{ delay: idx * 0.08 }}
+                className="rounded-2xl border border-[#FDE68A]/45 bg-[#FFFDF8] text-[#4A1C0B] p-6 flex flex-col items-center gap-2.5 shadow-lg"
               >
-                <div className="w-12 h-12 rounded-full bg-[#F59E0B]/15 border border-[#F59E0B]/40 flex items-center justify-center">
+                <div className="w-12 h-12 rounded-full bg-[#FEF3C7] border border-[#D97706]/40 flex items-center justify-center">
                   {getIcon(item.icon)}
                 </div>
-                <h3 className="font-display text-base tracking-wide text-[#FFFBF2]">
-                  {item.title}
-                </h3>
-                <p className="text-xs uppercase tracking-[0.2em] text-[#FDE68A]">
+                <h3 className="font-display text-base font-bold text-[#7C2D12]">{item.title}</h3>
+                <p className="text-xs font-semibold uppercase tracking-[0.2em] text-[#15803D]">
                   {item.time}
                 </p>
               </motion.div>
@@ -154,30 +164,31 @@ export function HouseWarmingMain() {
         </div>
       </section>
 
-      {/* 3. GALLERY WITH FESTIVAL LIGHTS BACKGROUND */}
-      <section className="relative py-16 px-4 overflow-hidden">
+      {/* 3. WARMTH & BLESSINGS GALLERY */}
+      <section className="relative py-16 px-4 bg-[#FFF9EE] overflow-hidden">
         <div
-          className="absolute inset-0 bg-cover bg-center opacity-25"
+          className="absolute inset-0 bg-cover bg-center opacity-10"
           style={{ backgroundImage: `url(${HOUSE_WARMING_DATA.backgrounds.gallery})` }}
         />
-        <div className="absolute inset-0 bg-gradient-to-b from-[#240B08] via-[#1E0806]/90 to-[#1A0604]" />
 
         <div className="relative z-10 max-w-5xl mx-auto text-center">
-          <h2 className="font-display text-2xl sm:text-3xl text-gold-gradient tracking-wider uppercase mb-10">
+          <h2 className="font-display text-2xl sm:text-3xl text-[#9A3412] tracking-wider uppercase mb-10">
             Warmth &amp; Blessings
           </h2>
 
           <div className="grid grid-cols-2 md:grid-cols-4 gap-5">
             {HOUSE_WARMING_DATA.gallery.map((photo, idx) => (
-              <motion.div
+              <motion.button
+                type="button"
                 key={photo.caption}
+                onClick={() => setSelectedPhoto(photo)}
                 initial={{ opacity: 0, scale: 0.95 }}
                 whileInView={{ opacity: 1, scale: 1 }}
                 viewport={{ once: true }}
-                transition={{ delay: idx * 0.08 }}
-                className="group"
+                transition={{ delay: idx * 0.07 }}
+                className="group text-center rounded-2xl bg-[#FFFDF8] p-2.5 border border-[#D97706]/45 shadow-md hover:-translate-y-1 transition"
               >
-                <div className="aspect-[3/4] arch-frame p-1 bg-gradient-to-b from-[#FDE68A]/75 to-[#F59E0B]/40 overflow-hidden shadow-xl">
+                <div className="aspect-[3/4] arch-frame overflow-hidden">
                   <img
                     src={photo.url}
                     alt={photo.caption}
@@ -185,87 +196,89 @@ export function HouseWarmingMain() {
                     className="w-full h-full object-cover arch-frame group-hover:scale-105 transition-transform duration-500"
                   />
                 </div>
-                <p className="mt-2.5 text-xs uppercase tracking-[0.18em] text-[#FDE68A]/90">
+                <p className="mt-2.5 mb-1 text-xs font-semibold uppercase tracking-[0.16em] text-[#7C2D12]">
                   {photo.caption}
                 </p>
-              </motion.div>
+              </motion.button>
             ))}
           </div>
         </div>
       </section>
 
-      {/* 4. MINIMAL FOOTER */}
-      <footer className="bg-[#1A0604] border-t border-[#F59E0B]/25 py-8 px-4 text-center">
-        <p className="font-script text-3xl text-gold-gradient">
-          Bless Our New Home
-        </p>
-        <p className="text-xs uppercase tracking-[0.22em] text-[#FDE68A]/75 mt-2">
+      {/* 4. VENUE DIRECTIONS & FOOTER (STATIC ONLY) */}
+      <section className="py-12 px-4 bg-[#FEF3C7]/45 text-center">
+        <div className="max-w-xl mx-auto rounded-3xl border-2 border-[#D97706]/50 bg-[#FFFDF8] p-8 shadow-sm">
+          <p className="text-xs uppercase tracking-[0.22em] text-[#15803D] font-semibold">
+            Our New Home
+          </p>
+          <h3 className="font-display text-xl text-[#9A3412] mt-1">
+            {HOUSE_WARMING_DATA.homeName} · {HOUSE_WARMING_DATA.venue}
+          </h3>
+          <p className="text-sm text-[#7C2D12] mt-1">
+            {HOUSE_WARMING_DATA.city} · {HOUSE_WARMING_DATA.date}
+          </p>
+          <a
+            href={HOUSE_WARMING_DATA.mapUrl}
+            target="_blank"
+            rel="noreferrer"
+            className="mt-5 inline-flex items-center gap-2 rounded-full bg-[#15803D] px-7 py-3 text-xs sm:text-sm font-semibold uppercase tracking-[0.18em] text-white shadow hover:bg-[#166534] transition"
+          >
+            <MapPin className="w-4 h-4" />
+            Google Maps Directions
+            <ExternalLink className="w-3.5 h-3.5" />
+          </a>
+        </div>
+      </section>
+
+      <footer className="bg-[#4A1C0B] text-[#FFF9EE] py-10 px-4 text-center">
+        <p className="font-script text-4xl text-[#FDE68A]">Bless Our New Home</p>
+        <p className="text-xs uppercase tracking-[0.22em] text-[#FFF9EE]/80 mt-2">
           {HOUSE_WARMING_DATA.hosts}
+        </p>
+
+        <button
+          type="button"
+          onClick={onReplayCover}
+          className="mt-5 inline-flex items-center gap-2 rounded-full border border-[#FDE68A]/40 px-5 py-2 text-xs uppercase tracking-wider text-[#FDE68A] hover:bg-white/10 transition"
+        >
+          <RotateCcw className="w-3.5 h-3.5" />
+          Replay Invite
+        </button>
+
+        <p className="mt-7 inline-flex items-center justify-center gap-1.5 text-[11px] uppercase tracking-[0.2em] text-[#FFF9EE]/55 w-full">
+          Crafted with <Heart className="w-3 h-3 text-[#F59E0B] fill-[#F59E0B]" /> DYUFORGE
         </p>
       </footer>
 
-      {/* RSVP MODAL */}
       <AnimatePresence>
-        {rsvpOpen && (
+        {selectedPhoto && (
           <motion.div
             initial={{ opacity: 0 }}
             animate={{ opacity: 1 }}
             exit={{ opacity: 0 }}
-            className="fixed inset-0 z-50 flex items-center justify-center bg-black/75 backdrop-blur-sm p-4"
+            onClick={() => setSelectedPhoto(null)}
+            className="fixed inset-0 z-50 bg-black/80 backdrop-blur-sm flex items-center justify-center p-4"
           >
-            <motion.div
-              initial={{ scale: 0.92, opacity: 0 }}
-              animate={{ scale: 1, opacity: 1 }}
-              exit={{ scale: 0.92, opacity: 0 }}
-              className="relative w-full max-w-sm rounded-3xl border border-[#F59E0B]/50 bg-[#2A0D0A] p-7 text-center shadow-2xl"
+            <div
+              onClick={(e) => e.stopPropagation()}
+              className="relative max-w-md w-full rounded-3xl bg-[#FFFDF8] p-4 text-center shadow-2xl"
             >
               <button
-                onClick={() => setRsvpOpen(false)}
-                className="absolute top-4 right-4 text-[#FDE68A]/70 hover:text-[#FDE68A]"
+                type="button"
+                onClick={() => setSelectedPhoto(null)}
+                className="absolute top-3 right-3 rounded-full bg-[#FEF3C7] p-1.5 text-[#9A3412]"
               >
                 <X className="w-5 h-5" />
               </button>
-
-              {submitted ? (
-                <div className="py-4">
-                  <CheckCircle2 className="w-12 h-12 text-[#4ADE80] mx-auto mb-3" />
-                  <h3 className="font-display text-xl text-[#FDE68A]">Thank You!</h3>
-                  <p className="text-sm text-[#FFFBF2]/85 mt-2">
-                    We look forward to welcoming you.
-                  </p>
-                </div>
-              ) : (
-                <form onSubmit={handleRsvp} className="space-y-4">
-                  <h3 className="font-display text-xl text-gold-gradient uppercase tracking-wider">
-                    RSVP
-                  </h3>
-                  <input
-                    type="text"
-                    required
-                    placeholder="Your Name"
-                    value={guestName}
-                    onChange={(e) => setGuestName(e.target.value)}
-                    className="w-full rounded-xl border border-[#F59E0B]/40 bg-[#1E0806] px-4 py-2.5 text-sm text-[#FFFBF2] placeholder:text-[#FFFBF2]/45 focus:outline-none focus:border-[#F59E0B]"
-                  />
-                  <select
-                    value={guestCount}
-                    onChange={(e) => setGuestCount(e.target.value)}
-                    className="w-full rounded-xl border border-[#F59E0B]/40 bg-[#1E0806] px-4 py-2.5 text-sm text-[#FFFBF2] focus:outline-none focus:border-[#F59E0B]"
-                  >
-                    <option value="1">1 Guest</option>
-                    <option value="2">2 Guests</option>
-                    <option value="3">3 Guests</option>
-                    <option value="4">4+ Guests</option>
-                  </select>
-                  <button
-                    type="submit"
-                    className="w-full rounded-full bg-gradient-to-r from-[#F59E0B] to-[#FBBF24] py-3 text-xs font-semibold uppercase tracking-[0.18em] text-[#240B08]"
-                  >
-                    Confirm
-                  </button>
-                </form>
-              )}
-            </motion.div>
+              <img
+                src={selectedPhoto.url}
+                alt={selectedPhoto.caption}
+                className="w-full max-h-[70vh] object-contain rounded-2xl"
+              />
+              <p className="font-display text-lg text-[#9A3412] mt-3">
+                {selectedPhoto.caption}
+              </p>
+            </div>
           </motion.div>
         )}
       </AnimatePresence>

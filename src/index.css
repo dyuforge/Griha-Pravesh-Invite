@@ -3,10 +3,16 @@
 @tailwind utilities;
 
 @layer utilities {
-  .text-gold-gradient {
-    background: linear-gradient(135deg, #fef08a 0%, #f59e0b 55%, #fde68a 100%);
-    -webkit-background-clip: text;
-    -webkit-text-fill-color: transparent;
+  .font-display {
+    font-family: 'Cinzel Decorative', serif;
+  }
+
+  .font-serif-warm {
+    font-family: 'Cormorant Garamond', Georgia, serif;
+  }
+
+  .font-script {
+    font-family: 'Great Vibes', cursive;
   }
 
   .arch-frame {
