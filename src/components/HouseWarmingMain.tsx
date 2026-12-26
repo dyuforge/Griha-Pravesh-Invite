@@ -158,6 +158,9 @@ export function HouseWarmingMain({ onReplayCover }: HouseWarmingMainProps) {
                 <p className="text-xs font-semibold uppercase tracking-[0.2em] text-[#15803D]">
                   {item.time}
                 </p>
+                <p className="text-xs text-[#5C2B1A] leading-relaxed mt-1">
+                  {item.description}
+                </p>
               </motion.div>
             ))}
           </div>

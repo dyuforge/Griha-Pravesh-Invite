@@ -13,11 +13,26 @@ export const HOUSE_WARMING_DATA = {
     rituals: 'https://live.staticflickr.com/2024/1802242483_410d5d18a3_b.jpg',
     gallery: 'https://live.staticflickr.com/3049/2976294184_c08bec291a_b.jpg',
   },
-  featuredImage: 'https://live.staticflickr.com/2264/2305415306_079b23a4f8_b.jpg',
+  featuredImage: 'https://live.staticflickr.com/7369/11206931766_389ff45924_b.jpg',
   rituals: [
-    { title: 'Griha Pravesh Puja', time: '9:00 AM', icon: 'flame' as const },
-    { title: 'Satyanarayana Katha', time: '10:30 AM', icon: 'sparkles' as const },
-    { title: 'Traditional Lunch', time: '12:30 PM', icon: 'utensils' as const },
+    {
+      title: 'Griha Pravesh Puja',
+      time: '9:00 AM',
+      description: 'Auspicious threshold entry, Kalash Sthapana & Ganapati Homam.',
+      icon: 'flame' as const,
+    },
+    {
+      title: 'Satyanarayana Katha',
+      time: '10:30 AM',
+      description: 'Sacred prayers & family blessings for peace and prosperity.',
+      icon: 'sparkles' as const,
+    },
+    {
+      title: 'Traditional Lunch',
+      time: '12:30 PM',
+      description: 'Authentic Kerala Sadya served on banana leaf.',
+      icon: 'utensils' as const,
+    },
   ],
   gallery: [
     {
@@ -29,12 +44,12 @@ export const HOUSE_WARMING_DATA = {
       caption: 'Marigold Decor',
     },
     {
-      url: 'https://live.staticflickr.com/2264/2305415306_079b23a4f8_b.jpg',
-      caption: 'Little Blessings',
+      url: 'https://live.staticflickr.com/7369/11206931766_389ff45924_b.jpg',
+      caption: 'Heritage Courtyard',
     },
     {
-      url: 'https://live.staticflickr.com/3413/3577024726_dbce866bb2.jpg',
-      caption: 'Happy Smiles',
+      url: 'https://live.staticflickr.com/6028/5944277494_7eb88e3fd7_b.jpg',
+      caption: 'Traditional Home',
     },
   ],
 };
