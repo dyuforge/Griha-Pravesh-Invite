@@ -1,4 +1,4 @@
-export const HOUSE_WARMING_DATA = {
+export const warmthBlessingsInvitation = {
   ceremonyTitle: 'Griha Pravesh',
   hosts: 'Karthik & Priya Nair',
   homeName: 'Nandanam',
@@ -53,3 +53,5 @@ export const HOUSE_WARMING_DATA = {
     },
   ],
 };
+
+export const HOUSE_WARMING_DATA = warmthBlessingsInvitation;
