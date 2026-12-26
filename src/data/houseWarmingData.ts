@@ -10,7 +10,7 @@ export const warmthBlessingsInvitation = {
   backgrounds: {
     cover: 'https://live.staticflickr.com/4857/30903116097_9040e62cc6_b.jpg',
     hero: 'https://live.staticflickr.com/3819/10543099966_2565655cf7_b.jpg',
-    rituals: 'https://live.staticflickr.com/2024/1802242483_410d5d18a3_b.jpg',
+    rituals: 'https://live.staticflickr.com/3819/10543099966_2565655cf7_b.jpg',
     gallery: 'https://live.staticflickr.com/3049/2976294184_c08bec291a_b.jpg',
   },
   featuredImage: 'https://live.staticflickr.com/3819/10543099966_2565655cf7_b.jpg',
@@ -48,8 +48,8 @@ export const warmthBlessingsInvitation = {
       caption: 'Sacred Diyas',
     },
     {
-      url: 'https://live.staticflickr.com/2024/1802242483_410d5d18a3_b.jpg',
-      caption: 'Marigold Decor',
+      url: 'https://live.staticflickr.com/3819/10543099966_2565655cf7_b.jpg',
+      caption: 'Floral Home Decor',
     },
   ],
 };
