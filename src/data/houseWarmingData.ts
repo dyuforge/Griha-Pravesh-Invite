@@ -13,7 +13,7 @@ export const HOUSE_WARMING_DATA = {
     rituals: 'https://live.staticflickr.com/2024/1802242483_410d5d18a3_b.jpg',
     gallery: 'https://live.staticflickr.com/3049/2976294184_c08bec291a_b.jpg',
   },
-  featuredImage: 'https://live.staticflickr.com/7369/11206931766_389ff45924_b.jpg',
+  featuredImage: 'https://live.staticflickr.com/3819/10543099966_2565655cf7_b.jpg',
   rituals: [
     {
       title: 'Griha Pravesh Puja',
@@ -36,20 +36,20 @@ export const HOUSE_WARMING_DATA = {
   ],
   gallery: [
     {
+      url: 'https://live.staticflickr.com/1083/5102589862_5f8869671f.jpg',
+      caption: 'Warm Living Room',
+    },
+    {
+      url: 'https://live.staticflickr.com/1436/5102590010_e3832f8056.jpg',
+      caption: 'New Home Space',
+    },
+    {
       url: 'https://live.staticflickr.com/4857/30903116097_9040e62cc6_b.jpg',
       caption: 'Sacred Diyas',
     },
     {
       url: 'https://live.staticflickr.com/2024/1802242483_410d5d18a3_b.jpg',
       caption: 'Marigold Decor',
-    },
-    {
-      url: 'https://live.staticflickr.com/7369/11206931766_389ff45924_b.jpg',
-      caption: 'Heritage Courtyard',
-    },
-    {
-      url: 'https://live.staticflickr.com/6028/5944277494_7eb88e3fd7_b.jpg',
-      caption: 'Traditional Home',
     },
   ],
 };
